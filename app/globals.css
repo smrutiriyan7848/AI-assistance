@@ -1,0 +1,158 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #f6f1ea;
+  --foreground: #171717;
+  --muted: #6b7280;
+  --card: rgba(255, 255, 255, 0.82);
+  --card-soft: rgba(255, 255, 255, 0.68);
+  --border: rgba(17, 24, 39, 0.08);
+  color-scheme: light;
+}
+
+.dark {
+  --background: #090b10;
+  --foreground: #edf2f7;
+  --muted: #94a3b8;
+  --card: rgba(15, 18, 26, 0.82);
+  --card-soft: rgba(255, 255, 255, 0.05);
+  --border: rgba(255, 255, 255, 0.11);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  background: var(--background);
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top, rgba(255, 133, 51, 0.18), transparent 28%),
+    radial-gradient(circle at 82% 12%, rgba(56, 189, 248, 0.12), transparent 22%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent 24%),
+    var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), sans-serif;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.4;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 140px 140px;
+  mask-image: radial-gradient(circle at center, black, transparent 82%);
+}
+
+::selection {
+  background: rgba(255, 107, 0, 0.28);
+  color: inherit;
+}
+
+@keyframes voiceRing {
+  0% {
+    transform: scale(0.72);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+@keyframes voiceMic {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-1px) scale(1.08);
+  }
+}
+
+@keyframes voiceBars {
+  0%, 100% {
+    transform: scaleY(0.45);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.voice-button-active {
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.15),
+    0 10px 28px -14px rgba(239, 68, 68, 0.85);
+}
+
+.voice-ring {
+  position: absolute;
+  inset: -7px;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.42);
+  animation: voiceRing 1.8s ease-out infinite;
+}
+
+.voice-ring-delay {
+  animation-delay: 0.9s;
+}
+
+.voice-mic {
+  animation: voiceMic 1.2s ease-in-out infinite;
+}
+
+.voice-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 9999px;
+  background: #f87171;
+  box-shadow: 0 0 0 0 rgba(248, 113, 113, 0.7);
+  animation: voiceMic 1.1s ease-in-out infinite;
+}
+
+.voice-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 0.14rem;
+  height: 0.9rem;
+}
+
+.voice-bars span {
+  width: 0.14rem;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #fca5a5, #ef4444);
+  transform-origin: bottom;
+  animation: voiceBars 0.9s ease-in-out infinite;
+}
+
+.voice-bars span:nth-child(1) {
+  height: 0.45rem;
+}
+
+.voice-bars span:nth-child(2) {
+  height: 0.8rem;
+  animation-delay: 0.12s;
+}
+
+.voice-bars span:nth-child(3) {
+  height: 0.62rem;
+  animation-delay: 0.24s;
+}
+
+.voice-bars span:nth-child(4) {
+  height: 0.92rem;
+  animation-delay: 0.36s;
+}

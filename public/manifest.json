@@ -1,0 +1,17 @@
+{
+  "name": "Zeevaan AI Doctor",
+  "short_name": "Zeevaan AI Doctor",
+  "description": "AI-guided symptom triage and prescription demo.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#FF7F00",
+  "icons": [
+    {
+      "src": "https://www.techwebster.com/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
